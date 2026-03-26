@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matches et Résultats</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .image-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-container {
+            position: relative;
+            padding-top: 75%; /* 4:3 aspect ratio */
+            overflow: hidden;
+        }
+
+        .image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover .image-container img {
+            transform: scale(1.05);
+        }
+
+        .image-info {
+            padding: 1rem;
+            text-align: center;
+            background: #fff;
+        }
+
+        .image-label {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .image-number {
+            font-size: 0.9rem;
+            color: #666;
+            background: #f0f0f0;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .match-section {
+            margin-bottom: 4rem;
+        }
+
+        .resultat-section {
+            margin-bottom: 4rem;
+        }
+
+        .match-section .section-title {
+            border-color: #e74c3c;
+        }
+
+        .resultat-section .section-title {
+            border-color: #27ae60;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Application de Matches et Résultats</h1>
+        <p class="subtitle">Visualisation complète des matchs et leurs résultats</p>
+    </header>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="match-count">34</span>
+                <span class="stat-label">Matches</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="resultat-count">34</span>
+                <span class="stat-label">Résultats</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="total-count">68</span>
+                <span class="stat-label">Total Images</span>
+            </div>
+        </div>
+
+        <!-- Section Match 1 + Resultat 1 -->
+        <section class="match-section">
+            <h2 class="section-title">📸 Match 1 + 🏆 Resultat 1</h2>
+            <div class="gallery" id="match1-gallery">
+                <!-- Match 1 images will be inserted here -->
+            </div>
+            <div class="gallery" id="resultat1-gallery">
+                <!-- Resultat 1 images will be inserted here -->
+            </div>
+        </section>
+
+        <!-- Section Match 2 + Resultat 2 -->
+        <section class="match-section">
+            <h2 class="section-title">📸 Match 2 + 🏆 Resultat 2</h2>
+            <div class="gallery" id="match2-gallery">
+                <!-- Match 2 images will be inserted here -->
+            </div>
+            <div class="gallery" id="resultat2-gallery">
+                <!-- Resultat 2 images will be inserted here -->
+            </div>
+        </section>
+
+        <!-- Section Match 3 + Resultat 3 -->
+        <section class="match-section">
+            <h2 class="section-title">📸 Match 3 + 🏆 Resultat 3</h2>
+            <div class="gallery" id="match3-gallery">
+                <!-- Match 3 images will be inserted here -->
+            </div>
+            <div class="gallery" id="resultat3-gallery">
+                <!-- Resultat 3 images will be inserted here -->
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Application de Matches et Résultats - Tous droits réservés</p>
+    </footer>
+
+    <script>
+        // Configuration
+        const totalImages = 34;
+        
+        // Helper function to create image cards
+        function createImageCard(src, alt, label, number) {
+            const card = document.createElement('div');
+            card.className = 'image-card';
+            card.innerHTML = `
+                <div class="image-container">
+                    <img src="${src}" alt="${alt}" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\"display:flex;align-items:center;justify-content:center;height:100%;color:#666;font-size:1.2rem;\">Image non trouvée</div>';">
+                </div>
+                <div class="image-info">
+                    <div class="image-label">${label}</div>
+                    <span class="image-number">N°${number}</span>
+                </div>
+            `;
+            return card;
+        }
+
+        // Generate Match 1 + Resultat 1 images
+        const match1Gallery = document.getElementById('match1-gallery');
+        const resultat1Gallery = document.getElementById('resultat1-gallery');
+        
+        // Match 1 images (from match1/ directory)
+        const match1Files = [
+            'Screenshot_20260311_084912_com.android.chrome.jpg',
+            'Screenshot_20260311_084933_com.android.chrome.jpg',
+            'Screenshot_20260311_084946_com.android.chrome.jpg',
+            'Screenshot_20260311_084956_com.android.chrome.jpg',
+            'Screenshot_20260311_085004_com.android.chrome.jpg',
+            'Screenshot_20260311_085011_com.android.chrome.jpg',
+            'Screenshot_20260311_085224_com.android.chrome.jpg',
+            'Screenshot_20260311_085316_com.android.chrome.jpg',
+            'Screenshot_20260311_085449_com.android.chrome.jpg',
+            'Screenshot_20260311_085652_com.android.chrome.jpg',
+            'Screenshot_20260311_090147_com.android.chrome.jpg',
+            'Screenshot_20260311_090414_com.android.chrome.jpg',
+            'Screenshot_20260311_091019_com.android.chrome.jpg',
+            'Screenshot_20260311_091026_com.android.chrome.jpg',
+            'Screenshot_20260311_091033_com.android.chrome.jpg',
+            'Screenshot_20260311_091142_com.android.chrome.jpg',
+            'Screenshot_20260311_091225_com.android.chrome.jpg',
+            'Screenshot_20260311_091409_com.android.chrome.jpg',
+            'Screenshot_20260311_091547_com.android.chrome.jpg',
+            'Screenshot_20260311_091941_com.android.chrome.jpg',
+            'Screenshot_20260311_092001_com.android.chrome.jpg',
+            'Screenshot_20260311_092148_com.android.chrome.jpg',
+            'Screenshot_20260311_092347_com.android.chrome.jpg',
+            'Screenshot_20260311_092549_com.android.chrome.jpg',
+            'Screenshot_20260311_093711_com.android.chrome.jpg',
+            'Screenshot_20260311_093718_com.android.chrome.jpg',
+            'Screenshot_20260311_093727_com.android.chrome.jpg',
+            'Screenshot_20260311_093732_com.android.chrome.jpg',
+            'Screenshot_20260311_093740_com.android.chrome.jpg',
+            'Screenshot_20260311_093923_com.android.chrome.jpg',
+            'Screenshot_20260311_094433_com.android.chrome.jpg',
+            'Screenshot_20260311_094441_com.android.chrome.jpg',
+            'Screenshot_20260311_094547_com.android.chrome.jpg',
+            'Screenshot_20260311_094816_com.android.chrome.jpg'
+        ];
+        
+        match1Files.forEach((file, index) => {
+            const card = createImageCard(`match1/${file}`, `Match 1 - ${index + 1}`, 'Match 1', index + 1);
+            match1Gallery.appendChild(card);
+        });
+
+        // Resultat 1 images (from resultat1/ directory)
+        const resultat1Files = [
+            'Screenshot_20260311_090154_com.android.chrome.jpg',
+            'Screenshot_20260311_090359_com.android.chrome.jpg',
+            'Screenshot_20260311_090601_com.android.chrome.jpg',
+            'Screenshot_20260311_091105_com.android.chrome.jpg',
+            'Screenshot_20260311_091121_com.android.chrome.jpg',
+            'Screenshot_20260311_091200_com.android.chrome.jpg',
+            'Screenshot_20260311_091356_com.android.chrome.jpg',
+            'Screenshot_20260311_092056_com.android.chrome.jpg',
+            'Screenshot_20260311_092110_com.android.chrome.jpg',
+            'Screenshot_20260311_092114_com.android.chrome.jpg',
+            'Screenshot_20260311_093536_com.android.chrome.jpg',
+            'Screenshot_20260311_093542_com.android.chrome.jpg',
+            'Screenshot_20260311_093547_com.android.chrome.jpg',
+            'Screenshot_20260311_093553_com.android.chrome.jpg',
+            'Screenshot_20260311_093600_com.android.chrome.jpg',
+            'Screenshot_20260311_093604_com.android.chrome.jpg',
+            'Screenshot_20260311_093609_com.android.chrome.jpg',
+            'Screenshot_20260311_093641_com.android.chrome.jpg',
+            'Screenshot_20260311_093802_com.android.chrome.jpg',
+            'Screenshot_20260311_094501_com.android.chrome.jpg',
+            'Screenshot_20260311_094510_com.android.chrome.jpg',
+            'Screenshot_20260311_094515_com.android.chrome.jpg',
+            'Screenshot_20260311_094832_com.android.chrome.jpg',
+            'Screenshot_20260311_094839_com.android.chrome.jpg',
+            'Screenshot_20260311_095037_com.android.chrome.jpg',
+            'Screenshot_20260311_095322_com.android.chrome.jpg',
+            'Screenshot_20260311_095454_com.android.chrome.jpg',
+            'Screenshot_20260311_100141_com.android.chrome.jpg',
+            'Screenshot_20260311_100148_com.android.chrome.jpg',
+            'Screenshot_20260311_100155_com.android.chrome.jpg',
+            'Screenshot_20260311_100249_com.android.chrome.jpg',
+            'Screenshot_20260311_100355_com.android.chrome.jpg',
+            'Screenshot_20260311_100550_com.android.chrome.jpg',
+            'Screenshot_20260311_100737_com.android.chrome.jpg'
+        ];
+        
+        resultat1Files.forEach((file, index) => {
+            const card = createImageCard(`resultat1/${file}`, `Resultat 1 - ${index + 1}`, 'Resultat 1', index + 1);
+            resultat1Gallery.appendChild(card);
+        });
+
+        // Generate Match 2 + Resultat 2 images
+        const match2Gallery = document.getElementById('match2-gallery');
+        const resultat2Gallery = document.getElementById('resultat2-gallery');
+        
+        // Match 2 images (from match2/ directory)
+        const match2Files = [
+            'Screenshot_20260312_165202_com.android.chrome.jpg',
+            'Screenshot_20260312_165210_com.android.chrome.jpg',
+            'Screenshot_20260312_165215_com.android.chrome.jpg',
+            'Screenshot_20260312_165220_com.android.chrome.jpg',
+            'Screenshot_20260312_165226_com.android.chrome.jpg',
+            'Screenshot_20260312_165232_com.android.chrome.jpg',
+            'Screenshot_20260312_165240_com.android.chrome.jpg',
+            'Screenshot_20260312_165246_com.android.chrome.jpg',
+            'Screenshot_20260312_165254_com.android.chrome.jpg',
+            'Screenshot_20260312_165601_com.android.chrome.jpg',
+            'Screenshot_20260312_165919_com.android.chrome.jpg',
+            'Screenshot_20260312_170250_com.android.chrome.jpg',
+            'Screenshot_20260312_170544_com.android.chrome.jpg',
+            'Screenshot_20260312_170557_com.android.chrome.jpg',
+            'Screenshot_20260312_171317_com.android.chrome.jpg',
+            'Screenshot_20260312_171322_com.android.chrome.jpg',
+            'Screenshot_20260312_171329_com.android.chrome.jpg',
+            'Screenshot_20260312_171334_com.android.chrome.jpg',
+            'Screenshot_20260312_171707_com.android.chrome.jpg',
+            'Screenshot_20260312_171713_com.android.chrome.jpg',
+            'Screenshot_20260312_172002_com.android.chrome.jpg',
+            'Screenshot_20260312_172114_com.android.chrome.jpg',
+            'Screenshot_20260312_172319_com.android.chrome.jpg',
+            'Screenshot_20260312_172936_com.android.chrome.jpg',
+            'Screenshot_20260312_172941_com.android.chrome.jpg',
+            'Screenshot_20260312_172947_com.android.chrome.jpg',
+            'Screenshot_20260312_173316_com.android.chrome.jpg',
+            'Screenshot_20260312_173323_com.android.chrome.jpg',
+            'Screenshot_20260312_173515_com.android.chrome.jpg',
+            'Screenshot_20260312_173845_com.android.chrome.jpg',
+            'Screenshot_20260312_173907_com.android.chrome.jpg',
+            'Screenshot_20260312_174210_com.android.chrome.jpg',
+            'Screenshot_20260312_174306_com.android.chrome.jpg',
+            'Screenshot_20260312_174457_com.android.chrome.jpg'
+        ];
+        
+        match2Files.forEach((file, index) => {
+            const card = createImageCard(`match2/${file}`, `Match 2 - ${index + 1}`, 'Match 2', index + 1);
+            match2Gallery.appendChild(card);
+        });
+
+        // Resultat 2 images (from resultat2/ directory)
+        const resultat2Files = [
+            'Screenshot_20260312_174002_com.android.chrome.jpg',
+            'Screenshot_20260312_174009_com.android.chrome.jpg',
+            'Screenshot_20260312_174013_com.android.chrome.jpg',
+            'Screenshot_20260312_174017_com.android.chrome.jpg',
+            'Screenshot_20260312_174024_com.android.chrome.jpg',
+            'Screenshot_20260312_174029_com.android.chrome.jpg',
+            'Screenshot_20260312_174034_com.android.chrome.jpg',
+            'Screenshot_20260312_174039_com.android.chrome.jpg',
+            'Screenshot_20260312_174044_com.android.chrome.jpg',
+            'Screenshot_20260312_174048_com.android.chrome.jpg',
+            'Screenshot_20260312_174053_com.android.chrome.jpg',
+            'Screenshot_20260312_174058_com.android.chrome.jpg',
+            'Screenshot_20260312_174102_com.android.chrome.jpg',
+            'Screenshot_20260312_174106_com.android.chrome.jpg',
+            'Screenshot_20260312_174110_com.android.chrome.jpg',
+            'Screenshot_20260312_174115_com.android.chrome.jpg',
+            'Screenshot_20260312_174119_com.android.chrome.jpg',
+            'Screenshot_20260312_174124_com.android.chrome.jpg',
+            'Screenshot_20260312_174127_com.android.chrome.jpg',
+            'Screenshot_20260312_174131_com.android.chrome.jpg',
+            'Screenshot_20260312_174135_com.android.chrome.jpg',
+            'Screenshot_20260312_174157_com.android.chrome.jpg',
+            'Screenshot_20260312_174323_com.android.chrome.jpg',
+            'Screenshot_20260312_174509_com.android.chrome.jpg',
+            'Screenshot_20260312_174747_com.android.chrome.jpg',
+            'Screenshot_20260312_174857_com.android.chrome.jpg',
+            'Screenshot_20260312_175207_com.android.chrome.jpg',
+            'Screenshot_20260312_175257_com.android.chrome.jpg',
+            'Screenshot_20260312_175613_com.android.chrome.jpg',
+            'Screenshot_20260312_175716_com.android.chrome.jpg',
+            'Screenshot_20260312_175855_com.android.chrome.jpg',
+            'Screenshot_20260312_180224_com.android.chrome.jpg',
+            'Screenshot_20260312_180259_com.android.chrome.jpg',
+            'Screenshot_20260312_180438_com.android.chrome.jpg'
+        ];
+        
+        resultat2Files.forEach((file, index) => {
+            const card = createImageCard(`resultat2/${file}`, `Resultat 2 - ${index + 1}`, 'Resultat 2', index + 1);
+            resultat2Gallery.appendChild(card);
+        });
+
+        // Generate Match 3 + Resultat 3 images (from original match/ and resultat/ directories)
+        const match3Gallery = document.getElementById('match3-gallery');
+        const resultat3Gallery = document.getElementById('resultat3-gallery');
+        
+        // Match 3 images (from match/ directory - numbered 1.jpg to 34.jpg)
+        for (let i = 1; i <= totalImages; i++) {
+            const card = createImageCard(`match/${i}.jpg`, `Match 3 - ${i}`, 'Match 3', i);
+            match3Gallery.appendChild(card);
+        }
+
+        // Resultat 3 images (from resultat/ directory - numbered 1.jpg to 34.jpg)
+        for (let i = 1; i <= totalImages; i++) {
+            const card = createImageCard(`resultat/${i}.jpg`, `Resultat 3 - ${i}`, 'Resultat 3', i);
+            resultat3Gallery.appendChild(card);
+        }
+
+        // Update stats (count all images)
+        const allMatchImages = document.querySelectorAll('img[src^="match1/"], img[src^="match2/"], img[src^="match/"]');
+        const allResultatImages = document.querySelectorAll('img[src^="resultat1/"], img[src^="resultat2/"], img[src^="resultat/"]');
+        
+        document.getElementById('match-count').textContent = allMatchImages.length;
+        document.getElementById('resultat-count').textContent = allResultatImages.length;
+        document.getElementById('total-count').textContent = allMatchImages.length + allResultatImages.length;
+    </script>
+</body>
+</html>
